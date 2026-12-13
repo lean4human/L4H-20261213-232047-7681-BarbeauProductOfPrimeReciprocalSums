@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist two finite sets of primes $P$ and $Q$ such that",
+      "id": "existence-en",
+      "lean_fragment": "∃ P Q : Finset ℕ,\n  (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否存在两个有限素数集合 $P$ 和 $Q$，使得",
+      "id": "existence-zh",
+      "lean_fragment": "∃ P Q : Finset ℕ,\n  (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The elements of $P$ and $Q$ are prime natural numbers. Each set contains each of its elements only once. The sums are taken in $\\mathbb{Q}$.",
+      "id": "assumptions-en",
+      "lean_fragment": "∃ P Q : Finset ℕ,\n  (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧\n    (1 : ℚ) = Finset.sum P (fun p => (p : ℚ)⁻¹) *\n      Finset.sum Q (fun q => (q : ℚ)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$P$ 和 $Q$ 的元素都是自然数中的素数，每个集合内的元素互异。求和在 $\\mathbb{Q}$ 中进行。",
+      "id": "assumptions-zh",
+      "lean_fragment": "∃ P Q : Finset ℕ,\n  (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧\n    (1 : ℚ) = Finset.sum P (fun p => (p : ℚ)⁻¹) *\n      Finset.sum Q (fun q => (q : ℚ)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n1=\\left(\\sum_{p\\in P}\\frac{1}{p}\\right)\\left(\\sum_{q\\in Q}\\frac{1}{q}\\right).\n$$",
+      "id": "product-equals-one",
+      "lean_fragment": "(1 : ℚ) = Finset.sum P (fun p => (p : ℚ)⁻¹) *\n      Finset.sum Q (fun q => (q : ℚ)⁻¹)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aabe11bfbc10741877d3ba6dc0d159d6cd27c91e",
+  "reading": {
+    "en": {
+      "contribution": "A positive answer supplies two finite sets of primes and an exact rational equality. A negative answer rules out every such pair, regardless of the number of primes on either side.",
+      "credit": "Edward J. Barbeau posed the question. Paul Erdős and Ronald Graham recorded it, and Thomas F. Bloom catalogued it as problem 307. Vico Bonfioli established barriers for possible solutions, and Yicheng Qiao formalized the lower bound of 61 distinct primes.",
+      "motivation": "Barbeau asked whether a nontrivial two-cycle of the arithmetic derivative can occur. The equivalent unit-fraction question asks whether two sums with prime denominators can multiply to one.",
+      "statement": "Do there exist two finite sets of primes $P$ and $Q$ such that\n\n$$\n1=\\left(\\sum_{p\\in P}\\frac{1}{p}\\right)\\left(\\sum_{q\\in Q}\\frac{1}{q}\\right).\n$$",
+      "title": "Barbeau’s question on products of sums of prime reciprocals"
+    },
+    "zh": {
+      "contribution": "肯定答案需要给出两个有限素数集合，并用精确的有理数运算验证等式。否定答案需要排除所有这样的集合对，涵盖任意有限项数。",
+      "credit": "爱德华·J. 巴博提出此问，保罗·埃尔德什和罗纳德·格雷厄姆转述，托马斯·F. 布卢姆将其编为第 307 题。维科·邦菲奥利给出潜在解的限制，Yicheng Qiao 将至少使用 61 个不同素数的下界形式化。",
+      "motivation": "巴博研究算术导数是否存在非平凡二周期。等价的单位分数问题是，两个以素数为分母的倒数和能否恰好相乘得一。",
+      "statement": "是否存在两个有限素数集合 $P$ 和 $Q$，使得\n\n$$\n1=\\left(\\sum_{p\\in P}\\frac{1}{p}\\right)\\left(\\sum_{q\\in Q}\\frac{1}{q}\\right).\n$$",
+      "title": "巴博关于两个素数倒数和之积的提问"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-232047-7681-BarbeauProductOfPrimeReciprocalSums",
+  "review_scope": {
+    "boundary_cases": "任一空集会使乘积为零。各倒数和约分后分母恰为该边素数的乘积，所以等式迫使两边分母互素，两集合不相交。",
+    "correspondence": {
+      "conclusion": "证明 wishpool_target_prop 给出原问的肯定答案。证明其否定意味着任意两有限素数集合的倒数和乘积都不等于一。",
+      "correspondence": "两个存在量词绑定 P 和 Q，两项全称素性约束分别绑定 p 与 q，等式中的两个求和参数分别在 P 和 Q 内作用。英中两版都要求同一个有理数等式。",
+      "definitions": "两个 Finset ℕ 表达有限自然数集合，Nat.Prime 是成员素性，强制转换到 ℚ 后的逆元是单位分数，Finset.sum 分别加总两边。",
+      "hypotheses": "每边成员为素数且每个成员只计一次。两边项数任意。非空与两边不交由等式和素性推出，因此可以从表述中省去。",
+      "reviewer": "site-review-Aj-a9wBEB4OZEojYzHPM9JxooaoOoHSG_DdSKYKkjp8",
+      "scope": "本题覆盖巴博的素数主问及其等价的非平凡二周期存在性。以每组内部两两互素取代素性，以及在该放宽下禁用一，是另外两个变式。",
+      "source_statement": "巴博 1977 年文章印刷第 178 页展示两个互异素数倒数和的乘积，并写道 “I do not know whether such a representation exists.” 布卢姆第 307 题主问直接写作两个有限素数集的存在性。"
+    },
+    "dependencies": "目标文件只导入 Mathlib，使用 Finset、Nat.Prime、自然数到有理数的转换和有理数上的有限和与乘积。独立审核按冻结字节和原文核对语义。",
+    "domains": "P、Q 各为有限自然数集合。各成员都至少为二。倒数、两侧有限和、乘积和比较的常数一都在有理数域中。",
+    "nonvacuity": "有限集与素性条件有具体实例，等式独立地检验它们。任何有效有限实例均可肯定原问，逐个排除有限规模无法覆盖否定方向。",
+    "preparer": "site-publication-aabe11bfbc10741877d3ba6dc0d159d6cd27c91e",
+    "reviewer": "site-review-Aj-a9wBEB4OZEojYzHPM9JxooaoOoHSG_DdSKYKkjp8",
+    "source_sha256": "b99dfc34bd0205cdff650797602c68cc423067933a2d75c1f684f7f71f72350d",
+    "target_digest": "e9fdd9a1c6e5b0c851a313fc8e43f43be90105255e7fb51fcc13921f7c5878d1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Edward J. Barbeau"
+    ],
+    "locator": "Barbeau, Expressing One as a Sum of Distinct Reciprocals, printed p. 178 (1977). Erdős and Graham, Unit Fractions, printed p. 38 (1980). Erdős Problem 307.",
+    "path": "README.md",
+    "prior_credit": "Barbeau posed the prime-reciprocal product question. Erdős and Graham recorded it. Bonfioli derived restrictions on a possible solution, and Qiao formalized the lower bound of 61 distinct primes in the union of the two sets.",
+    "revision": "aabe11bfbc10741877d3ba6dc0d159d6cd27c91e",
+    "sha256": "b99dfc34bd0205cdff650797602c68cc423067933a2d75c1f684f7f71f72350d"
+  },
+  "source_digest": "b99dfc34bd0205cdff650797602c68cc423067933a2d75c1f684f7f71f72350d",
+  "sources": {
+    "README.md": {
+      "sha256": "b99dfc34bd0205cdff650797602c68cc423067933a2d75c1f684f7f71f72350d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ P Q : Finset ℕ,\n  (∀ p ∈ P, Nat.Prime p) ∧ (∀ q ∈ Q, Nat.Prime q) ∧\n    (1 : ℚ) = Finset.sum P (fun p => (p : ℚ)⁻¹) *\n      Finset.sum Q (fun q => (q : ℚ)⁻¹)\n)\n",
+    "state": "preparing",
+    "target_digest": "e9fdd9a1c6e5b0c851a313fc8e43f43be90105255e7fb51fcc13921f7c5878d1"
+  },
+  "target_id": "proposition"
+}

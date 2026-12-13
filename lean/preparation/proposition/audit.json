@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "任一集合为空时对应倒数和为零，乘积为零，与等式左边的一矛盾。有限集合允许取空在语义上无损。",
+      "clause": "existence-en",
+      "conclusion": "所选的一对集合还须满足后续展示的等式。依次满足两个素性条件和一个等式才能证明整个存在命题。",
+      "definitions": "两个 Finset ℕ 各表示一个自然数有限集合，集合顺序无关，成员用 Nat.Prime 判定。",
+      "dependencies": "存在量词和合取表达选择与验收，Mathlib 的 Finset ℕ 和 Nat.Prime 固定了集合和素性的含义。",
+      "hypotheses": "合取的第一项对 P 中所有成员要求素性，第二项对 Q 中所有成员要求素性。成员条件仅约束所属集合。",
+      "nonvacuity": "供选择的素数有限集存在，例如两个单元素集合分别取二和三。它们通过素性检查，但乘积为六分之一。",
+      "quantifiers": "英文 Do there exist 对应两个同层存在量词，先选 P 和 Q，再对各自成员作全称检查。题面不指定集合大小。",
+      "scope_and_credit": "巴博 1977 年印刷第 178 页询问两个素数倒数和能否给出该表示。1980 年专著的互素放宽是另一个命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 P 与 Q 相同会与可行解必然不交发生冲突。任一集合为空也会因乘积为零而失败。",
+      "clause": "existence-zh",
+      "conclusion": "中文的使得连接同一对集合与下一行显示的等式。一个成功见证必须让两个倒数和的有理数乘积精确等于一。",
+      "definitions": "有限素数集合由自然数有限集合加逐成员素性表达。集合内相同自然数只计一次，且分母作为自然数选择。",
+      "dependencies": "数学语义由 Finset 的成员关系和 Nat.Prime 给出。中文语序并未改变后一合取中的等号或变量绑定范围。",
+      "hypotheses": "两个受成员关系限定的全称条件分别遍及 P 和 Q。公式下标中的 p、q 各自局部绑定在相应的有限求和内。",
+      "nonvacuity": "若有肯定解，一对有限集合足以给出见证。否证须排除所有满足素性的候选对，任何一个候选对失败都不足以否证。",
+      "quantifiers": "是否存在两个有限素数集合表示找一对同时可行的集合。Lean 覆盖独立选择的两个集合和未指定的两边项数。",
+      "scope_and_credit": "中文题面与巴博的有限素数乘积问句及布卢姆第 307 题主问同义。原文提出者为巴博。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单边集合至多一项无法产生解。若一边仅有素数 p，倒数和既约为一除以 p，另一边的既约分母被迫为一，素数乘积便为空积。",
+      "clause": "assumptions-en",
+      "conclusion": "两个单边和都取有理数，故随后乘法和与一的相等关系也在精确的有理数上计算。",
+      "definitions": "Finset 排除集合内的重复项。每个分母先从自然数转成有理数，再由上标逆元取精确倒数。",
+      "dependencies": "Finset.sum 决定每个成员恰计一次，Nat.Prime 控制有效分母，ℕ 到 ℚ 的强制转换和有理数逆元实现精确计算。",
+      "hypotheses": "素性保证每个实际分母至少为二，因而在有理数中非零。等式里没有另加任意上界或对外部定理的假设。",
+      "nonvacuity": "含素数二与三的集合给出六分之五的非零有理数和，说明类型、素性检查和倒数运算可以同时满足其定义约束。",
+      "quantifiers": "英文的 elements of P and Q 对应两个逐成员全称量词。求和的函数参数只遍历其各自的有限集合。",
+      "scope_and_credit": "每边均以互异素数为分母的限制来自巴博的表示式。选用精确有理数忠实表达单位分数相乘。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若某素数出现在两边，两和分别化成分母为各自素数乘积的既约分数。积为一迫使两个分母互素，故这样的重合不会是解。",
+      "clause": "assumptions-zh",
+      "conclusion": "假设节确立的是精确有理数语义，后继的等式要求这两个有限倒数和的乘积正好为一。",
+      "definitions": "中文的自然数中的素数对应 Nat.Prime。中文的有理数对应 ℚ，两个求和函数均在转换之后取倒数。",
+      "dependencies": "Mathlib 的 Finset 元素互异语义与 ℚ 的逆元和有限求和支持对应，不需要浮点舍入或跨集合互素作为额外输入。",
+      "hypotheses": "素性排除零、一及合数。每个集合内部的成员不能重复，跨集合不相交可从素性和等式共同推出。",
+      "nonvacuity": "存在许多满足逐成员素性条件的有限集合。是否有其中一对同时通过等式检查仍是原问所求。",
+      "quantifiers": "每个集合内的元素互异由集合类型保证。素性条件对两个有限集合分别量化，且不预先规定两边的项数。",
+      "scope_and_credit": "中文假设保留巴博公式中的分母范围和单边互异性。允许合数的互素变式另有肯定例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "既约分数的分母分别是两边素数的乘积。对任一成员素数，通分分子的和中只有对应一项模该素数非零，因此不会被约去。",
+      "clause": "product-equals-one",
+      "conclusion": "Lean 左侧为有理数一，右侧为两有限倒数和的乘积。它与两种语言的展示式保留了相同的等号两边与乘积方向。",
+      "definitions": "显示式中的两个求和各由 Finset.sum 表达，分数项对应先转换为有理数再取逆元，括号中的两个和相乘。",
+      "dependencies": "只依赖有限和、自然数素性及精确有理数运算。本站证明或否证需针对完整的 wishpool_target_prop 获得正式回执。",
+      "hypotheses": "该式的两个集合沿用相邻合取项的成员素性限制。求和和乘积在有理数内进行，因而只测试精确等式。",
+      "nonvacuity": "任一满足等式的素数集对即可结束肯定方向。排除有限的项数范围仅留下更多需要检查的可能规模。",
+      "quantifiers": "两个求和指标各在自己的集合内绑定。等式位于两个存在量词和两项素性约束的共同作用范围内。",
+      "scope_and_credit": "巴博展示了同一乘积式。Qiao 给出假定解的 61 项下界，Phillips 负责的 Palomar 成果给出含合数分母的互素变式实例。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e81d2fa3c797b8f79379fa1937bc094153b88ad99929d534d93d34e3c89b21d0",
+  "repository": "lean4human/L4H-20261213-232047-7681-BarbeauProductOfPrimeReciprocalSums",
+  "reviewer_operation": "site-review-Aj-a9wBEB4OZEojYzHPM9JxooaoOoHSG_DdSKYKkjp8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "巴博 1977 年原刊印刷第 178 页给出相应的两个素数倒数和的乘积，并紧接着表示未知是否存在。1976/77 年第 477 题仅有可定位的书目线索，1977 年作者原件足以直接支持本次来源归属。1980 年专著印刷第 38 页复述主问并另行提出互素放宽。形式化保留任意有限项数和全部成员素性条件。令 M、N 为两边素数乘积，A、B 为通分分子。每个成员素数都恰有一项对其模值非零，所以 A/M、B/N 已是既约分数。积为一时 A=N 且 B=M，于是两边素数不交，并由平方自由情形的算术导数公式得到 D(M)=N、D(N)=M。因 M、N 互素且均大于一，这给出非平凡二周期。反向由巴博给出的二周期两数平方自由且互素及其倒数和公式得到。原稿与 Lean 支持肯定和否定两个完整方向。",
+  "source_digest": "b99dfc34bd0205cdff650797602c68cc423067933a2d75c1f684f7f71f72350d",
+  "target_id": "proposition"
+}
