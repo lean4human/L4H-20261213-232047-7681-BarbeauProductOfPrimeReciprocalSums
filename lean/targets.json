@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-232047-7681-BarbeauProductOfPrimeReciprocalSums",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "e9fdd9a1c6e5b0c851a313fc8e43f43be90105255e7fb51fcc13921f7c5878d1",
+      "source": {
+        "revision": "30095c7cf957ffadb990881a2b989cbfcc40fd06",
+        "path": "README.md",
+        "sha256": "04dd52423171236bb3536050718bbbf000530a8744dc4fd1b007b7fc34f7e100",
+        "authors": [
+          "Edward J. Barbeau"
+        ],
+        "locator": "Barbeau, Expressing One as a Sum of Distinct Reciprocals, printed p. 178 (1977). Erdős and Graham, Unit Fractions, printed p. 38 (1980). Erdős Problem 307.",
+        "prior_credit": "Barbeau posed the prime-reciprocal product question. Erdős and Graham recorded it. Bonfioli derived restrictions on a possible solution, and Qiao formalized the lower bound of 61 distinct primes in the union of the two sets."
+      },
+      "reading": {
+        "en": {
+          "statement": "Do there exist two finite sets of primes $P$ and $Q$ such that\n\n$$\n1=\\left(\\sum_{p\\in P}\\frac{1}{p}\\right)\\left(\\sum_{q\\in Q}\\frac{1}{q}\\right).\n$$",
+          "title": "Barbeau’s question on products of sums of prime reciprocals",
+          "value": "The formal target makes an affirmative answer checkable by exact rational arithmetic on two finite sets. A negative answer must rule out every such pair."
+        },
+        "zh": {
+          "statement": "是否存在两个有限素数集合 $P$ 和 $Q$，使得\n\n$$\n1=\\left(\\sum_{p\\in P}\\frac{1}{p}\\right)\\left(\\sum_{q\\in Q}\\frac{1}{q}\\right).\n$$",
+          "title": "巴博关于两个素数倒数和之积的提问",
+          "value": "该命题把肯定答案落实到两个有限集合及其精确的有理数运算。否定答案必须排除所有满足素性要求的集合对。"
+        }
+      }
+    }
+  }
 }
