@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "e9fdd9a1c6e5b0c851a313fc8e43f43be90105255e7fb51fcc13921f7c5878d1",
-      "source": {
-        "revision": "aabe11bfbc10741877d3ba6dc0d159d6cd27c91e",
-        "path": "README.md",
-        "sha256": "b99dfc34bd0205cdff650797602c68cc423067933a2d75c1f684f7f71f72350d",
-        "authors": [
-          "Edward J. Barbeau"
-        ],
-        "locator": "Barbeau, Expressing One as a Sum of Distinct Reciprocals, printed p. 178 (1977). Erdős and Graham, Unit Fractions, printed p. 38 (1980). Erdős Problem 307.",
-        "prior_credit": "Barbeau posed the prime-reciprocal product question. Erdős and Graham recorded it. Bonfioli derived restrictions on a possible solution, and Qiao formalized the lower bound of 61 distinct primes in the union of the two sets."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist two finite sets of primes $P$ and $Q$ such that\n\n$$\n1=\\left(\\sum_{p\\in P}\\frac{1}{p}\\right)\\left(\\sum_{q\\in Q}\\frac{1}{q}\\right).\n$$",
@@ -35,7 +23,43 @@
           "title": "巴博关于两个素数倒数和之积的提问",
           "value": "该命题把肯定答案落实到两个有限集合及其精确的有理数运算。否定答案必须排除所有满足素性要求的集合对。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "任一空集会使乘积为零。各倒数和约分后分母恰为该边素数的乘积，所以等式迫使两边分母互素，两集合不相交。",
+        "correspondence": {
+          "conclusion": "证明 wishpool_target_prop 给出原问的肯定答案。证明其否定意味着任意两有限素数集合的倒数和乘积都不等于一。",
+          "correspondence": "两个存在量词绑定 P 和 Q，两项全称素性约束分别绑定 p 与 q，等式中的两个求和参数分别在 P 和 Q 内作用。英中两版都要求同一个有理数等式。",
+          "definitions": "两个 Finset ℕ 表达有限自然数集合，Nat.Prime 是成员素性，强制转换到 ℚ 后的逆元是单位分数，Finset.sum 分别加总两边。",
+          "hypotheses": "每边成员为素数且每个成员只计一次。两边项数任意。非空与两边不交由等式和素性推出，因此可以从表述中省去。",
+          "reviewer": "site-review-Aj-a9wBEB4OZEojYzHPM9JxooaoOoHSG_DdSKYKkjp8",
+          "scope": "本题覆盖巴博的素数主问及其等价的非平凡二周期存在性。以每组内部两两互素取代素性，以及在该放宽下禁用一，是另外两个变式。",
+          "source_statement": "巴博 1977 年文章印刷第 178 页展示两个互异素数倒数和的乘积，并写道 “I do not know whether such a representation exists.” 布卢姆第 307 题主问直接写作两个有限素数集的存在性。"
+        },
+        "dependencies": "目标文件只导入 Mathlib，使用 Finset、Nat.Prime、自然数到有理数的转换和有理数上的有限和与乘积。独立审核按冻结字节和原文核对语义。",
+        "domains": "P、Q 各为有限自然数集合。各成员都至少为二。倒数、两侧有限和、乘积和比较的常数一都在有理数域中。",
+        "evidence": {
+          "audit_sha256": "629f9297c5c269262902bb1d565110426003bd280635a1c67121da4361617ecf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e81d2fa3c797b8f79379fa1937bc094153b88ad99929d534d93d34e3c89b21d0"
+        },
+        "nonvacuity": "有限集与素性条件有具体实例，等式独立地检验它们。任何有效有限实例均可肯定原问，逐个排除有限规模无法覆盖否定方向。",
+        "preparer": "site-publication-aabe11bfbc10741877d3ba6dc0d159d6cd27c91e",
+        "reviewer": "site-review-Aj-a9wBEB4OZEojYzHPM9JxooaoOoHSG_DdSKYKkjp8",
+        "source_sha256": "b99dfc34bd0205cdff650797602c68cc423067933a2d75c1f684f7f71f72350d",
+        "target_digest": "e9fdd9a1c6e5b0c851a313fc8e43f43be90105255e7fb51fcc13921f7c5878d1"
+      },
+      "source": {
+        "authors": [
+          "Edward J. Barbeau"
+        ],
+        "locator": "Barbeau, Expressing One as a Sum of Distinct Reciprocals, printed p. 178 (1977). Erdős and Graham, Unit Fractions, printed p. 38 (1980). Erdős Problem 307.",
+        "path": "README.md",
+        "prior_credit": "Barbeau posed the prime-reciprocal product question. Erdős and Graham recorded it. Bonfioli derived restrictions on a possible solution, and Qiao formalized the lower bound of 61 distinct primes in the union of the two sets.",
+        "revision": "aabe11bfbc10741877d3ba6dc0d159d6cd27c91e",
+        "sha256": "b99dfc34bd0205cdff650797602c68cc423067933a2d75c1f684f7f71f72350d"
+      },
+      "state": "ready",
+      "target_digest": "e9fdd9a1c6e5b0c851a313fc8e43f43be90105255e7fb51fcc13921f7c5878d1"
     }
   }
 }
