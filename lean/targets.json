@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "e9fdd9a1c6e5b0c851a313fc8e43f43be90105255e7fb51fcc13921f7c5878d1",
       "source": {
-        "revision": "30095c7cf957ffadb990881a2b989cbfcc40fd06",
+        "revision": "aabe11bfbc10741877d3ba6dc0d159d6cd27c91e",
         "path": "README.md",
-        "sha256": "04dd52423171236bb3536050718bbbf000530a8744dc4fd1b007b7fc34f7e100",
+        "sha256": "b99dfc34bd0205cdff650797602c68cc423067933a2d75c1f684f7f71f72350d",
         "authors": [
           "Edward J. Barbeau"
         ],
